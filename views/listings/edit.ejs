@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Management</title>
+    <link rel="stylesheet" href="/edit.css">
+</head>
+<body>
+    <form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
+  <label>Room Number</label>
+  <input type="text" name="listing[roomNumber]" value="<%= listing.roomNumber %>" required><br><br>
+
+  <label>Floor</label>
+  <input type="number" name="listing[floor]" value="<%= listing.floor %>" required><br><br>
+
+  <label>Capacity</label>
+  <input type="number" name="listing[capacity]" value="<%= listing.capacity %>" required><br><br>
+
+  <label>Occupied</label>
+  <input type="number" name="listing[occupied]" value="<%= listing.occupied %>" required><br><br>
+
+  <label>Rent</label>
+  <input type="number" name="listing[rent]" value="<%= listing.rent %>" required><br><br>
+
+  <button type="submit">Save Changes</button><br><br>
+  <!-- <a href="/listings">Cancel</a> -->
+</form>
+</body>
+</html>

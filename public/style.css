@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+:root {
+    --pg-green: #2d4034;
+    --pg-green-soft: #a9c19a;
+    --pg-cream: #f7f3eb;
+    --pg-text: #2f3a33;
+    --pg-muted: #5f6b63;
+    --navbar-h: 52px;
+    --features-h: 120px;
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    background: var(--pg-cream);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--pg-text);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    height: calc(100vh - var(--navbar-h) - var(--features-h));
+    min-height: 340px;
+    margin: 0;
+    padding: 20px 0 0;          /* gap between navbar and image */
+}
+
+.hero-text {
+    position: relative;
+    z-index: 3;
+    padding: 0 2vw 0 5vw;
+}
+
+.hero-text h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    line-height: 1.1;
+    margin: 0 0 18px;
+    color: var(--pg-green);
+}
+
+.tagline {
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    color: var(--pg-muted);
+    margin: 0 0 28px;
+}
+
+.view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--pg-green);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.8rem;
+    padding: 10px 12px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(45, 64, 52, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.view-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(45, 64, 52, 0.3);
+}
+
+.hero-img {
+    position: relative;
+    z-index: 2;
+    align-self: stretch;
+    margin-left: -4vw;
+    overflow: hidden;
+    border-radius: 48px 0 0 0;
+}
+
+.hero-img img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* ---------- Features (pinned to bottom) ---------- */
+.features {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-content: end;            /* was center: pushes the row down */
+    gap: 1.5rem;
+    height: var(--features-h);
+    margin: 0;
+    padding: 0 24vw 24px 4vw;      /* 24px space left at the bottom */
+    text-align: center;
+    overflow: hidden;
+}
+
+.feature {
+    position: relative;
+    z-index: 2;
+}
+
+.feature i {
+    display: block;
+    font-size: 1.0rem;
+    margin-bottom: 5px;
+    color: var(--pg-text);
+}
+
+.feature p {
+    margin: 0;
+    font-size: 0.6rem;
+    font-weight: 500;
+}
+
+.features::after {
+    content: "";
+    position: absolute;
+    right: -5vw;
+    bottom: -11vw;
+    width: 22vw;
+    height: 22vw;
+    background: var(--pg-green-soft);
+    border-radius: 50%;
+    opacity: 0.75;
+    z-index: 1;
+}
+
+/* ---------- Laptop / tablet: keep two columns, shrink things ---------- */
+@media (max-width: 1000px) {
+    .hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-text {
+        padding: 0 2vw 0 5vw;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(1.9rem, 5.5vw, 2.6rem);
+        margin-bottom: 12px;
+    }
+
+    .tagline {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .view-btn {
+        padding: 11px 20px;
+        font-size: 0.95rem;
+    }
+
+    .hero-img {
+        margin-left: 0;
+        border-radius: 32px 0 0 0;
+    }
+
+    .features {
+        padding: 0 4vw;
+        gap: 0.75rem;
+    }
+
+    .feature i {
+        font-size: 1.4rem;
+    }
+
+    .feature p {
+        font-size: 0.85rem;
+    }
+
+    .features::after {
+        width: 30vw;
+        height: 30vw;
+        bottom: -15vw;
+    }
+}
+
+/* ---------- Phones: stack ---------- */
+@media (max-width: 600px) {
+    .hero {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .hero-text {
+        padding: 28px 6vw 24px;
+        text-align: left;
+    }
+
+    .hero-text h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero-img {
+        height: 230px;
+        margin: 0 6vw;
+        border-radius: 24px;
+    }
+
+    .features {
+        height: auto;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 12px;
+        padding: 32px 6vw 90px;
+    }
+
+    .features::after {
+        width: 55vw;
+        height: 55vw;
+        right: -18vw;
+        bottom: -30vw;
+    }
+}
+html,
+body {
+    background-color: #f7f3eb !important;
+}

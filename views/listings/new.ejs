@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PG Management</title>
+</head>
+<body>
+    <h3>Add Vacant Room</h3>
+    <form method="POST" action="/listings">
+        <input type="text" name="listing[roomNumber]" placeholder="Room Number" required><br><br>
+        <input type="number" name="listing[capacity]" placeholder="Capacity" required><br><br>
+        <input type="number" name="listing[occupied]" placeholder="Occupied" required><br><br>
+        <input type="number" name="listing[rent]" placeholder="Rent" required><br><br>
+        <button type="submit">Add Listing</button>
+    </form>
+</body>
+</html>

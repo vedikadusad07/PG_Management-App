@@ -1,0 +1,162 @@
+/* ===== SHANVIKA PG NAVBAR ===== */
+nav.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+
+    width: 100%;
+    height: 52px;
+    padding: 0 40px;
+    margin: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    background-color: #f7f3eb;
+    /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); */
+}
+
+/* Logo */
+nav.navbar > a.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    color: #263D30;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Navigation links */
+nav.navbar > ul.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+
+    margin: 0 8px 0 auto;   /* auto on the left pushes the links to the right */
+    padding: 0;
+    list-style: none;
+}
+
+nav.navbar > ul.nav-links li {
+    margin: 0;
+    padding: 0;
+}
+
+nav.navbar > ul.nav-links a {
+    position: relative;
+    display: inline-block;
+    padding: 6px 0;
+
+    color: #292D29;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+nav.navbar > ul.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: #294536;
+    transition: width 0.25s ease;
+}
+
+nav.navbar > ul.nav-links a:hover {
+    color: #294536;
+}
+
+nav.navbar > ul.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Add Room button */
+nav.navbar > a.nav-add-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 7px 14px;
+
+    background: #294536;
+    color: #fff;
+    border-radius: 6px;
+
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+nav.navbar > a.nav-add-btn:hover {
+    background: #1f3829;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+    nav.navbar {
+        height: 52px;
+        padding: 0 14px;
+        flex-wrap: nowrap;            /* keeps everything on one line */
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    nav.navbar > a.logo {
+        order: 1;
+        font-size: 15px;
+        gap: 6px;
+    }
+
+    nav.navbar > ul.nav-links {
+        order: 2;
+        width: auto;
+        flex: 1;                      /* fills the space between logo and button */
+        justify-content: center;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        border-top: none;
+    }
+
+    nav.navbar > ul.nav-links a {
+        font-size: 13px;
+        padding: 4px 0;
+    }
+
+    nav.navbar > a.nav-add-btn {
+        order: 3;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Very small phones: hide the logo text and the + icon so it still fits */
+@media (max-width: 520px) {
+    nav.navbar > a.logo span {
+        display: none;                /* keeps only the house icon */
+    }
+
+    nav.navbar > ul.nav-links {
+        gap: 12px;
+    }
+
+    nav.navbar > a.nav-add-btn i {
+        display: none;
+    }
+}
